@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Megalomanic – guided setup for Claude Code with local and cloud models</title>
-<meta name="description" content="Megalomanic is a point-and-click setup for Claude Code: a local Qwen model through Ollama plus an OmniRoute gateway with automatic fallback across 18 providers. Free, open source, no telemetry.">
+<title>Megalomanic – unlimited Claude Code, set up in minutes</title>
+<meta name="description" content="Unlimited Claude Code usage: a local Qwen model with no meter, no token bill and no rate limit, plus a gateway that fails over across 18 providers. Point-and-click setup. Free, open source, no telemetry.">
 <meta property="og:title" content="Megalomanic – guided setup for Claude Code">
-<meta property="og:description" content="Point-and-click setup for Claude Code with a local Qwen model and a multi-provider gateway. Free, open source, no telemetry.">
+<meta property="og:description" content="Unlimited Claude Code: a local model with no usage cap plus automatic fallback across 18 providers. Free, open source, no telemetry.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://megalomanic.vercel.app/">
 <meta property="og:image" content="https://megalomanic.vercel.app/icon-256.png">
@@ -39,6 +39,14 @@ nav a:hover { color:var(--brand); }
 .btn.primary { background:var(--brand); border-color:var(--brand); color:var(--brand-ink); }
 .btn:hover { filter:brightness(1.07); }
 .btn:focus-visible, a:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+.badge { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand); background:color-mix(in srgb,var(--brand) 12%,transparent); padding:5px 12px; border-radius:99px; margin-bottom:18px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:36px 0 0; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 12px; }
+.stat b { display:block; font-size:28px; letter-spacing:-.02em; color:var(--brand); }
+.stat span { font-size:13.5px; color:var(--muted); }
+.card.hot { border-color:var(--brand); }
+h3 { margin:22px 0 6px; font-size:18px; }
+.card h3 { margin:0 0 6px; }
 .note { font-size:13.5px; color:var(--muted); margin-top:14px; }
 section { padding:36px 0; }
 h2 { font-size:28px; letter-spacing:-.02em; margin:0 0 8px; }
@@ -79,22 +87,32 @@ footer a { color:var(--muted); }
 
   <main>
     <div class="hero">
-      <h1>Claude Code, set up in minutes.</h1>
-      <p class="lead">A point-and-click installer that wires Claude Code to a local Qwen model and a gateway for 18 cloud providers, with automatic fallback. You paste your own keys. Nothing leaves your computer except your own requests.</p>
+      <span class="badge">Unlimited usage</span>
+      <h1>Claude Code with no meter running.</h1>
+      <p class="lead">Megalomanic wires Claude Code to a local model that has no usage cap, no token bill and no rate limit, backed by a gateway that fails over across 18 cloud providers when one runs dry. Set up in minutes, point and click.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/imredavid64-glitch/megalomanic/releases/latest">Download for Windows, macOS or Linux</a>
         <a class="btn" href="https://github.com/imredavid64-glitch/megalomanic">View on GitHub</a>
       </div>
-      <p class="note">Free and open source (MIT). No account, no telemetry.</p>
+      <p class="note">Free and open source (MIT). No account, no subscription, no telemetry.</p>
+      <div class="stats">
+        <div class="stat"><b>∞</b><span>local requests, no cap</span></div>
+        <div class="stat"><b>$0</b><span>per token on your own hardware</span></div>
+        <div class="stat"><b>18</b><span>providers behind one model</span></div>
+        <div class="stat"><b>0</b><span>accounts, telemetry or servers of ours</span></div>
+      </div>
     </div>
 
     <section aria-labelledby="why">
       <h2 id="why">Why Megalomanic</h2>
-      <p class="sub">Getting Claude Code to talk to several providers and a local model normally means editing config files by hand. Megalomanic does it for you.</p>
+      <p class="sub">Hit a rate limit, a quota or a bill and the work stops. Megalomanic is built so it does not: a local model that never runs out, with the whole cloud lined up behind it.</p>
       <div class="grid">
+        <div class="card hot"><h3>Unlimited local usage</h3><p>Run Qwen on your own machine through Ollama. No usage cap, no per-token cost, no rate limits, works offline. Use it as much as you like, all day.</p></div>
+        <div class="card hot"><h3>Never stuck on a limit</h3><p>When one cloud provider rate-limits you or runs out of quota, the gateway moves to the next of your 18 providers, and finally to the local model. The session keeps going.</p></div>
+        <div class="card hot"><h3>Free, with nothing to sign up for</h3><p>MIT licensed. No subscription, no account with us, no trial that ends. You only ever pay a provider if you choose to add one of their keys.</p></div>
         <div class="card"><h3>Guided, not scripted</h3><p>A six-step wizard checks your machine, installs what is missing and tests every connection with a live status badge.</p></div>
         <div class="card"><h3>Local model included</h3><p>Picks a Qwen model that fits your RAM and disk, installs Ollama if needed and creates a version with a context window big enough for Claude Code.</p></div>
-        <div class="card"><h3>Many providers, one model name</h3><p>Claude Code sees a single model. The gateway tries your cloud providers in order and falls back to the local model.</p></div>
+        <div class="card"><h3>Many providers, one model name</h3><p>Claude Code sees a single model called <code>megalomanic</code>. Swap, add or reorder providers without touching Claude Code.</p></div>
         <div class="card"><h3>Your setup stays untouched</h3><p>Claude Code is pointed at the gateway only for the launch Megalomanic starts. Your global settings and existing OmniRoute are not modified.</p></div>
         <div class="card"><h3>Private by design</h3><p>Everything listens on 127.0.0.1 behind a per-run token. No Megalomanic servers, no analytics. See the <a href="https://github.com/imredavid64-glitch/megalomanic/blob/main/PRIVACY.md">privacy notes</a>.</p></div>
         <div class="card"><h3>Self-contained app</h3><p>The desktop app bundles its own Node.js and npm, so nothing needs to be installed first.</p></div>
@@ -115,7 +133,15 @@ footer a { color:var(--muted); }
     </section>
 
     <section id="download" aria-labelledby="dl">
-      <h2 id="dl">Download</h2>
+      <h2 id="dl">Get Megalomanic</h2>
+      <p class="sub">No npm account or registry needed. Pick whichever way you like.</p>
+      <h3>One-line install</h3>
+      <p><b>Windows</b> (PowerShell):</p>
+      <pre>irm https://megalomanic.vercel.app/install.ps1 | iex</pre>
+      <p><b>macOS and Linux:</b></p>
+      <pre>curl -fsSL https://megalomanic.vercel.app/install.sh | sh</pre>
+      <p class="note">These scripts fetch the latest build from GitHub Releases and start it. Read them first: <a href="install.ps1">install.ps1</a>, <a href="install.sh">install.sh</a>.</p>
+      <h3>Or download directly</h3>
       <p class="sub">Grab the latest build from the <a href="https://github.com/imredavid64-glitch/megalomanic/releases/latest">releases page</a>.</p>
       <div class="scroll">
         <table>
@@ -123,19 +149,21 @@ footer a { color:var(--muted); }
           <tbody>
             <tr><td>Windows 10/11</td><td>Megalomanic-Setup-&lt;version&gt;.exe (installer) or Megalomanic-&lt;version&gt;-portable.exe</td></tr>
             <tr><td>macOS</td><td>Megalomanic-&lt;version&gt;-arm64.dmg (Apple Silicon) or -x64.dmg (Intel)</td></tr>
-            <tr><td>Linux</td><td>Megalomanic-&lt;version&gt;-x64.AppImage or .deb</td></tr>
+            <tr><td>Linux</td><td>Megalomanic-&lt;version&gt;-x86_64.AppImage or .deb</td></tr>
           </tbody>
         </table>
       </div>
       <p class="note">Builds are unsigned for now. Windows SmartScreen shows "Windows protected your PC": click <i>More info</i>, then <i>Run anyway</i>. On macOS, right-click the app and choose <i>Open</i> the first time.</p>
-      <p>Prefer the terminal? Needs Node.js 22.22.2 or newer:</p>
+      <h3>Or straight from the source</h3>
+      <p>Needs Node.js 22.22.2 or newer. Runs directly from GitHub, no registry involved:</p>
       <pre>npx github:imredavid64-glitch/megalomanic</pre>
     </section>
 
     <section id="faq" aria-labelledby="faq-h">
       <h2 id="faq-h">FAQ</h2>
+      <details open><summary>Is the usage really unlimited?</summary><p>The local model is: it runs on your hardware, so there is no usage cap, no per-token charge and no rate limit, and it works offline. Cloud providers you add keep their own limits and pricing; Megalomanic does not remove them, it routes around them by falling back to your other providers and then to the local model. The only real ceiling on the local model is how fast your computer is.</p></details>
       <details><summary>Where are my API keys stored?</summary><p>You paste them into a page served from 127.0.0.1. Megalomanic forwards them to the OmniRoute gateway it runs locally, which stores them in <code>~/.megalomanic/omniroute-data</code>. Delete <code>~/.megalomanic</code> to remove everything.</p></details>
-      <details><summary>Do I need a powerful computer?</summary><p>Only for the local model. Models range from a 1.4 GB download (4 GB RAM) to about 37 GB (48 GB+ RAM). A cloud-only setup needs very little. Small local models are much less capable than frontier cloud models, so adding at least one cloud key is recommended.</p></details>
+      <details><summary>Do I need a powerful computer?</summary><p>Only for the local model. Models range from a 1.4 GB download (4 GB RAM) to about 37 GB (48 GB+ RAM). A cloud-only setup needs very little. Small local models are much less capable than frontier cloud models, so adding at least one cloud key is recommended, with the local model as the always-available fallback.</p></details>
       <details><summary>Does it change my existing Claude Code or OmniRoute?</summary><p>No. Megalomanic uses its own data folder and its own port (default 20228), and sets environment variables only for the Claude Code it launches.</p></details>
       <details><summary>Is this official?</summary><p>No. Megalomanic is an independent open-source project, not affiliated with or endorsed by Anthropic, Ollama, OmniRoute, Alibaba/Qwen or any listed provider. "Claude" and "Claude Code" are trademarks of Anthropic.</p></details>
       <details><summary>Something broke. Where are the logs?</summary><p>In <code>~/.megalomanic/logs/</code>. Run <code>megalomanic doctor</code> for a health report, or <a href="https://github.com/imredavid64-glitch/megalomanic/issues">open an issue</a>.</p></details>

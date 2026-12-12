@@ -2,9 +2,28 @@
 
 [Website](https://megalomanic.vercel.app/) · [Releases](https://github.com/imredavid64-glitch/megalomanic/releases/latest) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-A guided, point-and-click setup for **Claude Code** wired to a **local Qwen model (Ollama)** and an **OmniRoute gateway** that can route to many cloud providers. You paste your own API keys into a friendly local web page; Megalomanic does the rest.
+**Claude Code with no meter running.** Megalomanic is a guided, point-and-click setup that wires Claude Code to a **local Qwen model (Ollama)** and an **OmniRoute gateway** that fails over across up to 18 cloud providers. You paste your own API keys into a friendly local web page; Megalomanic does the rest.
+
+## Unlimited usage
+
+- **Unlimited local usage.** The local model runs on your own hardware: no usage cap, no per-token cost, no rate limits, works offline.
+- **Never stuck on a limit.** When a cloud provider rate-limits you or runs out of quota, the gateway automatically moves to the next of your providers, and finally to the local model.
+- **Free and open source.** MIT licensed. No subscription, no account with us, no trial, no telemetry.
+- **Honest fine print.** Cloud providers you add keep their own limits and pricing; Megalomanic routes around them, it does not remove them. The local model's only ceiling is your computer's speed, and small local models are less capable than frontier cloud models.
 
 ## Install
+
+No npm registry or npm account is needed for any of these.
+
+**One-line install** – fetches the latest build from GitHub Releases and starts it (read the scripts first: [install.ps1](docs/install.ps1), [install.sh](docs/install.sh)):
+
+```
+# Windows (PowerShell)
+irm https://megalomanic.vercel.app/install.ps1 | iex
+
+# macOS / Linux
+curl -fsSL https://megalomanic.vercel.app/install.sh | sh
+```
 
 **Desktop app (no Node.js needed)** – download from the [latest release](../../releases/latest):
 
@@ -12,13 +31,13 @@ A guided, point-and-click setup for **Claude Code** wired to a **local Qwen mode
 |---|---|
 | Windows 10/11 | `Megalomanic-Setup-<version>.exe` (installer, auto-updates) or `Megalomanic-<version>-portable.exe` (no install; slow first start while it unpacks) |
 | macOS (Apple Silicon / Intel) | `Megalomanic-<version>-arm64.dmg` / `-x64.dmg` |
-| Linux | `Megalomanic-<version>.AppImage` or `.deb` |
+| Linux | `Megalomanic-<version>-x86_64.AppImage` or `.deb` |
 
 The desktop app bundles its own Node.js and npm, so it needs nothing pre-installed.
 
 > **Unsigned builds.** Release builds are only code-signed when the maintainers have configured signing certificates. If yours is unsigned, Windows SmartScreen shows "Windows protected your PC" (click *More info → Run anyway*) and macOS Gatekeeper requires *right-click → Open* the first time.
 
-**Command line (Node.js 22.22.2+):**
+**Run straight from GitHub (Node.js 22.22.2+):**
 
 ```
 npx github:imredavid64-glitch/megalomanic
