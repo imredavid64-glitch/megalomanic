@@ -4,12 +4,12 @@
 
 - Website and README now lead with unlimited usage (local model with no cap or per-token cost, automatic fallback across providers).
 - New npm-free install: `install.ps1` (Windows) and `install.sh` (macOS/Linux) served from the website fetch the latest GitHub release.
-- The release workflow no longer has an npm publish job.
+- Distribution is GitHub Releases only: the release workflow no longer has an npm publish job and the package is marked private so it cannot be published to npm by accident.
 
 ## 1.0.1
 
 - Project renamed from Bridgekit to Megalomanic (npm package, app name, CLI command, `~/.megalomanic` data folder, `MEGALOMANIC_*` environment variables, repository and website).
-- Run from the terminal with `npx github:imredavid64-glitch/megalomanic` (the npm package name will follow once published).
+- Run from the terminal with `npx github:imredavid64-glitch/megalomanic` (Megalomanic is distributed through GitHub Releases, not the npm registry).
 
 ## 1.0.0
 

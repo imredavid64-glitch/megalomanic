@@ -52,13 +52,10 @@
     "setup",
     "installer"
   ],
-  "publishConfig": {
-    "registry": "https://registry.npmjs.org",
-    "access": "public"
-  },
   "devDependencies": {
     "electron": "^45.7.0",
     "electron-builder": "^26.0.0",
     "electron-updater": "^6.3.9"
-  }
+  },
+  "private": true
 }
