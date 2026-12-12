@@ -3,7 +3,7 @@
 ## 1.0.1
 
 - Project renamed from Bridgekit to Megalomanic (npm package, app name, CLI command, `~/.megalomanic` data folder, `MEGALOMANIC_*` environment variables, repository and website).
-- Run from the terminal with `npx megalomanic`.
+- Run from the terminal with `npx github:imredavid64-glitch/megalomanic` (the npm package name will follow once published).
 
 ## 1.0.0
 
