@@ -1,6 +1,6 @@
 # Megalomanic
 
-[Website](https://imredavid64-glitch.github.io/megalomanic/) · [Releases](https://github.com/imredavid64-glitch/megalomanic/releases/latest) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+[Website](https://megalomanic.vercel.app/) · [Releases](https://github.com/imredavid64-glitch/megalomanic/releases/latest) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 A guided, point-and-click setup for **Claude Code** wired to a **local Qwen model (Ollama)** and an **OmniRoute gateway** that can route to many cloud providers. You paste your own API keys into a friendly local web page; Megalomanic does the rest.
 
