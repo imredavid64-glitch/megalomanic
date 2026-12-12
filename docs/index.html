@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridgekit – guided setup for Claude Code with local and cloud models</title>
+<meta name="description" content="Bridgekit is a point-and-click setup for Claude Code: a local Qwen model through Ollama plus an OmniRoute gateway with automatic fallback across 18 providers. Free, open source, no telemetry.">
+<meta property="og:title" content="Bridgekit – guided setup for Claude Code">
+<meta property="og:description" content="Point-and-click setup for Claude Code with a local Qwen model and a multi-provider gateway. Free, open source, no telemetry.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imredavid64-glitch.github.io/bridgekit/">
+<meta property="og:image" content="https://imredavid64-glitch.github.io/bridgekit/icon-256.png">
+<meta name="theme-color" content="#6d5efc">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+:root {
+  --bg:#f6f7fb; --card:#fff; --ink:#1b1d29; --muted:#5d6277; --line:#e3e5ee;
+  --brand:#6d5efc; --brand-ink:#fff; --code:#10121b; --code-ink:#cfd3e6;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#0e1018; --card:#171a26; --ink:#eceef8; --muted:#a1a7bf; --line:#2a2e40; --code:#090a10; }
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+a { color:var(--brand); }
+.wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+header.top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 0; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; color:var(--ink); text-decoration:none; }
+.brand img { width:32px; height:32px; }
+nav { display:flex; gap:18px; flex-wrap:wrap; }
+nav a { color:var(--muted); text-decoration:none; font-size:15px; }
+nav a:hover { color:var(--brand); }
+.hero { padding:56px 0 40px; text-align:center; }
+.hero h1 { font-size:clamp(32px,6vw,52px); line-height:1.1; letter-spacing:-.03em; margin:0 0 16px; }
+.hero p.lead { font-size:clamp(17px,2.4vw,20px); color:var(--muted); max-width:640px; margin:0 auto 28px; }
+.cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.btn { display:inline-block; padding:12px 22px; border-radius:10px; font-weight:600; text-decoration:none; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+.btn.primary { background:var(--brand); border-color:var(--brand); color:var(--brand-ink); }
+.btn:hover { filter:brightness(1.07); }
+.btn:focus-visible, a:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+.note { font-size:13.5px; color:var(--muted); margin-top:14px; }
+section { padding:36px 0; }
+h2 { font-size:28px; letter-spacing:-.02em; margin:0 0 8px; }
+.sub { color:var(--muted); margin:0 0 24px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+.card h3 { margin:0 0 6px; font-size:17px; }
+.card p { margin:0; color:var(--muted); font-size:15px; }
+ol.steps { list-style:none; counter-reset:s; margin:0; padding:0; display:grid; gap:10px; }
+ol.steps li { counter-increment:s; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px 14px 56px; position:relative; }
+ol.steps li::before { content:counter(s); position:absolute; left:16px; top:14px; width:28px; height:28px; border-radius:50%; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; font-size:14px; }
+ol.steps b { display:block; }
+ol.steps span { color:var(--muted); font-size:15px; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15px; }
+th,td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th { color:var(--muted); font-weight:600; }
+tr:last-child td { border-bottom:0; }
+pre { background:var(--code); color:var(--code-ink); border-radius:12px; padding:14px 16px; overflow-x:auto; font:14px/1.5 ui-monospace,Consolas,monospace; margin:0; }
+details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:10px; }
+summary { cursor:pointer; font-weight:600; }
+details p { margin:8px 0 0; color:var(--muted); }
+footer { padding:32px 0 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); margin-top:24px; }
+footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="icon.svg" alt="" width="32" height="32">Bridgekit</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/imredavid64-glitch/bridgekit">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Claude Code, set up in minutes.</h1>
+      <p class="lead">A point-and-click installer that wires Claude Code to a local Qwen model and a gateway for 18 cloud providers, with automatic fallback. You paste your own keys. Nothing leaves your computer except your own requests.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/imredavid64-glitch/bridgekit/releases/latest">Download for Windows, macOS or Linux</a>
+        <a class="btn" href="https://github.com/imredavid64-glitch/bridgekit">View on GitHub</a>
+      </div>
+      <p class="note">Free and open source (MIT). No account, no telemetry.</p>
+    </div>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Why Bridgekit</h2>
+      <p class="sub">Getting Claude Code to talk to several providers and a local model normally means editing config files by hand. Bridgekit does it for you.</p>
+      <div class="grid">
+        <div class="card"><h3>Guided, not scripted</h3><p>A six-step wizard checks your machine, installs what is missing and tests every connection with a live status badge.</p></div>
+        <div class="card"><h3>Local model included</h3><p>Picks a Qwen model that fits your RAM and disk, installs Ollama if needed and creates a version with a context window big enough for Claude Code.</p></div>
+        <div class="card"><h3>Many providers, one model name</h3><p>Claude Code sees a single model. The gateway tries your cloud providers in order and falls back to the local model.</p></div>
+        <div class="card"><h3>Your setup stays untouched</h3><p>Claude Code is pointed at the gateway only for the launch Bridgekit starts. Your global settings and existing OmniRoute are not modified.</p></div>
+        <div class="card"><h3>Private by design</h3><p>Everything listens on 127.0.0.1 behind a per-run token. No Bridgekit servers, no analytics. See the <a href="https://github.com/imredavid64-glitch/bridgekit/blob/main/PRIVACY.md">privacy notes</a>.</p></div>
+        <div class="card"><h3>Self-contained app</h3><p>The desktop app bundles its own Node.js and npm, so nothing needs to be installed first.</p></div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <p class="sub">Six steps, and you can re-run the wizard any time to add or change keys.</p>
+      <ol class="steps">
+        <li><b>Welcome</b><span>Checks memory, disk and what is already installed.</span></li>
+        <li><b>Install</b><span>Installs Claude Code and OmniRoute into Bridgekit's own folder.</span></li>
+        <li><b>Local model</b><span>Recommends a Qwen model for your hardware, installs Ollama and downloads and tests the model. Optional.</span></li>
+        <li><b>Providers</b><span>Paste keys for any of 18 providers. Each has a "Get a key" link.</span></li>
+        <li><b>Test connections</b><span>Checks every key and the local model.</span></li>
+        <li><b>Finish</b><span>Sends a real test message through the gateway, then opens Claude Code and offers a desktop shortcut.</span></li>
+      </ol>
+    </section>
+
+    <section id="download" aria-labelledby="dl">
+      <h2 id="dl">Download</h2>
+      <p class="sub">Grab the latest build from the <a href="https://github.com/imredavid64-glitch/bridgekit/releases/latest">releases page</a>.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>OS</th><th>File</th></tr></thead>
+          <tbody>
+            <tr><td>Windows 10/11</td><td>Bridgekit-Setup-&lt;version&gt;.exe (installer) or Bridgekit-&lt;version&gt;-portable.exe</td></tr>
+            <tr><td>macOS</td><td>Bridgekit-&lt;version&gt;-arm64.dmg (Apple Silicon) or -x64.dmg (Intel)</td></tr>
+            <tr><td>Linux</td><td>Bridgekit-&lt;version&gt;-x64.AppImage or .deb</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Builds are unsigned for now. Windows SmartScreen shows "Windows protected your PC": click <i>More info</i>, then <i>Run anyway</i>. On macOS, right-click the app and choose <i>Open</i> the first time.</p>
+      <p>Prefer the terminal? Needs Node.js 22.22.2 or newer:</p>
+      <pre>npx bridgekit</pre>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">FAQ</h2>
+      <details><summary>Where are my API keys stored?</summary><p>You paste them into a page served from 127.0.0.1. Bridgekit forwards them to the OmniRoute gateway it runs locally, which stores them in <code>~/.bridgekit/omniroute-data</code>. Delete <code>~/.bridgekit</code> to remove everything.</p></details>
+      <details><summary>Do I need a powerful computer?</summary><p>Only for the local model. Models range from a 1.4 GB download (4 GB RAM) to about 37 GB (48 GB+ RAM). A cloud-only setup needs very little. Small local models are much less capable than frontier cloud models, so adding at least one cloud key is recommended.</p></details>
+      <details><summary>Does it change my existing Claude Code or OmniRoute?</summary><p>No. Bridgekit uses its own data folder and its own port (default 20228), and sets environment variables only for the Claude Code it launches.</p></details>
+      <details><summary>Is this official?</summary><p>No. Bridgekit is an independent open-source project, not affiliated with or endorsed by Anthropic, Ollama, OmniRoute, Alibaba/Qwen or any listed provider. "Claude" and "Claude Code" are trademarks of Anthropic.</p></details>
+      <details><summary>Something broke. Where are the logs?</summary><p>In <code>~/.bridgekit/logs/</code>. Run <code>bridgekit doctor</code> for a health report, or <a href="https://github.com/imredavid64-glitch/bridgekit/issues">open an issue</a>.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>MIT licensed. <a href="https://github.com/imredavid64-glitch/bridgekit">Source</a> · <a href="https://github.com/imredavid64-glitch/bridgekit/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/imredavid64-glitch/bridgekit/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a> · <a href="https://github.com/imredavid64-glitch/bridgekit/blob/main/CHANGELOG.md">Changelog</a> · <a href="mailto:imredavid64@gmail.com">Contact</a></p>
+  </footer>
+</div>
+</body>
+</html>

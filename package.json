@@ -1,0 +1,64 @@
+{
+  "name": "bridgekit",
+  "version": "1.0.0",
+  "description": "One-click guided setup for Claude Code with a local Qwen model (Ollama) and an OmniRoute multi-provider gateway.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Bridgekit contributors",
+    "email": "imredavid64@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imredavid64-glitch/bridgekit.git"
+  },
+  "homepage": "https://imredavid64-glitch.github.io/bridgekit/",
+  "bugs": {
+    "url": "https://github.com/imredavid64-glitch/bridgekit/issues"
+  },
+  "main": "electron/main.cjs",
+  "bin": {
+    "bridgekit": "bin/bridgekit.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "ui",
+    "README.md",
+    "LICENSE",
+    "PRIVACY.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "start": "node bin/bridgekit.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build:electron:win": "node scripts/fetch-node.mjs win-x64 && node scripts/stage-app.mjs && electron-builder --config electron-builder.json --win",
+    "build:electron:mac": "node scripts/fetch-node.mjs mac-arm64 mac-x64 && node scripts/stage-app.mjs && electron-builder --config electron-builder.json --mac",
+    "build:electron:linux": "node scripts/fetch-node.mjs linux-x64 && node scripts/stage-app.mjs && electron-builder --config electron-builder.json --linux",
+    "pack": "npm pack",
+    "gen:icons": "node scripts/gen-icons.mjs",
+    "stage": "node scripts/stage-app.mjs",
+    "fetch:node": "node scripts/fetch-node.mjs"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "keywords": [
+    "claude-code",
+    "ollama",
+    "qwen",
+    "omniroute",
+    "llm",
+    "setup",
+    "installer"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.0",
+    "electron-updater": "^6.3.9"
+  }
+}

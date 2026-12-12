@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Bridge icon representing Bridgekit -->
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Bridge arch -->
+  <path d="M16 96 Q64 32 112 96" stroke="url(#grad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <!-- Support cables -->
+  <g stroke="url(#grad)" stroke-width="3" fill="none">
+    <line x1="28" y1="96" x2="44" y2="60"/>
+    <line x1="44" y1="96" x2="56" y2="44"/>
+    <line x1="56" y1="96" x2="64" y2="36"/>
+    <line x1="68" y1="96" x2="64" y2="36"/>
+    <line x1="84" y1="96" x2="72" y2="44"/>
+    <line x1="100" y1="96" x2="84" y2="60"/>
+  </g>
+  <!-- Deck -->
+  <rect x="12" y="92" width="104" height="8" rx="2" fill="url(#grad)" opacity="0.9"/>
+  <!-- Nodes on deck representing providers -->
+  <g fill="#fff">
+    <circle cx="28" cy="96" r="4"/>
+    <circle cx="50" cy="96" r="4"/>
+    <circle cx="78" cy="96" r="4"/>
+    <circle cx="100" cy="96" r="4"/>
+  </g>
+</svg>
