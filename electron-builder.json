@@ -1,7 +1,7 @@
 {
-  "productName": "Bridgekit",
-  "appId": "com.bridgekit.setup",
-  "copyright": "Copyright © 2026 Bridgekit contributors",
+  "productName": "Megalomanic",
+  "appId": "com.megalomanic.setup",
+  "copyright": "Copyright © 2026 Megalomanic contributors",
   "electronVersion": "45.7.0",
   "directories": {
     "app": "build/app",
@@ -43,10 +43,10 @@
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "Bridgekit",
-    "uninstallDisplayName": "Bridgekit",
+    "shortcutName": "Megalomanic",
+    "uninstallDisplayName": "Megalomanic",
     "license": "LICENSE",
-    "artifactName": "Bridgekit-Setup-${version}.${ext}"
+    "artifactName": "Megalomanic-Setup-${version}.${ext}"
   },
   "mac": {
     "target": [
@@ -60,7 +60,7 @@
     ],
     "icon": "electron/assets/icon-1024.png",
     "category": "public.app-category.developer-tools",
-    "artifactName": "Bridgekit-${version}-${arch}.${ext}",
+    "artifactName": "Megalomanic-${version}-${arch}.${ext}",
     "hardenedRuntime": true,
     "gatekeeperAssess": false,
     "entitlements": "electron/entitlements.mac.plist",
@@ -68,7 +68,7 @@
     "darkModeSupport": true
   },
   "dmg": {
-    "title": "Bridgekit",
+    "title": "Megalomanic",
     "window": {
       "width": 540,
       "height": 380
@@ -103,12 +103,12 @@
       }
     ],
     "icon": "electron/assets/icon-512.png",
-    "artifactName": "Bridgekit-${version}-${arch}.${ext}",
+    "artifactName": "Megalomanic-${version}-${arch}.${ext}",
     "category": "Development",
-    "maintainer": "Bridgekit contributors <imredavid64@gmail.com>",
+    "maintainer": "Megalomanic contributors <imredavid64@gmail.com>",
     "desktop": {
       "entry": {
-        "Name": "Bridgekit",
+        "Name": "Megalomanic",
         "Comment": "Guided setup for Claude Code with local models and a multi-provider gateway",
         "Categories": "Development;Utility;",
         "Keywords": "claude;ai;llm;ollama;omniroute;"
@@ -118,10 +118,10 @@
   "publish": {
     "provider": "github",
     "owner": "imredavid64-glitch",
-    "repo": "bridgekit"
+    "repo": "megalomanic"
   },
   "portable": {
-    "artifactName": "Bridgekit-${version}-portable.${ext}"
+    "artifactName": "Megalomanic-${version}-portable.${ext}"
   },
   "afterPack": "scripts/after-pack.cjs"
 }

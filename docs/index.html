@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bridgekit – guided setup for Claude Code with local and cloud models</title>
-<meta name="description" content="Bridgekit is a point-and-click setup for Claude Code: a local Qwen model through Ollama plus an OmniRoute gateway with automatic fallback across 18 providers. Free, open source, no telemetry.">
-<meta property="og:title" content="Bridgekit – guided setup for Claude Code">
+<title>Megalomanic – guided setup for Claude Code with local and cloud models</title>
+<meta name="description" content="Megalomanic is a point-and-click setup for Claude Code: a local Qwen model through Ollama plus an OmniRoute gateway with automatic fallback across 18 providers. Free, open source, no telemetry.">
+<meta property="og:title" content="Megalomanic – guided setup for Claude Code">
 <meta property="og:description" content="Point-and-click setup for Claude Code with a local Qwen model and a multi-provider gateway. Free, open source, no telemetry.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://imredavid64-glitch.github.io/bridgekit/">
-<meta property="og:image" content="https://imredavid64-glitch.github.io/bridgekit/icon-256.png">
+<meta property="og:url" content="https://imredavid64-glitch.github.io/megalomanic/">
+<meta property="og:image" content="https://imredavid64-glitch.github.io/megalomanic/icon-256.png">
 <meta name="theme-color" content="#6d5efc">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
@@ -68,12 +68,12 @@ footer a { color:var(--muted); }
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="#"><img src="icon.svg" alt="" width="32" height="32">Bridgekit</a>
+    <a class="brand" href="#"><img src="icon.svg" alt="" width="32" height="32">Megalomanic</a>
     <nav aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/imredavid64-glitch/bridgekit">GitHub</a>
+      <a href="https://github.com/imredavid64-glitch/megalomanic">GitHub</a>
     </nav>
   </header>
 
@@ -82,21 +82,21 @@ footer a { color:var(--muted); }
       <h1>Claude Code, set up in minutes.</h1>
       <p class="lead">A point-and-click installer that wires Claude Code to a local Qwen model and a gateway for 18 cloud providers, with automatic fallback. You paste your own keys. Nothing leaves your computer except your own requests.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/imredavid64-glitch/bridgekit/releases/latest">Download for Windows, macOS or Linux</a>
-        <a class="btn" href="https://github.com/imredavid64-glitch/bridgekit">View on GitHub</a>
+        <a class="btn primary" href="https://github.com/imredavid64-glitch/megalomanic/releases/latest">Download for Windows, macOS or Linux</a>
+        <a class="btn" href="https://github.com/imredavid64-glitch/megalomanic">View on GitHub</a>
       </div>
       <p class="note">Free and open source (MIT). No account, no telemetry.</p>
     </div>
 
     <section aria-labelledby="why">
-      <h2 id="why">Why Bridgekit</h2>
-      <p class="sub">Getting Claude Code to talk to several providers and a local model normally means editing config files by hand. Bridgekit does it for you.</p>
+      <h2 id="why">Why Megalomanic</h2>
+      <p class="sub">Getting Claude Code to talk to several providers and a local model normally means editing config files by hand. Megalomanic does it for you.</p>
       <div class="grid">
         <div class="card"><h3>Guided, not scripted</h3><p>A six-step wizard checks your machine, installs what is missing and tests every connection with a live status badge.</p></div>
         <div class="card"><h3>Local model included</h3><p>Picks a Qwen model that fits your RAM and disk, installs Ollama if needed and creates a version with a context window big enough for Claude Code.</p></div>
         <div class="card"><h3>Many providers, one model name</h3><p>Claude Code sees a single model. The gateway tries your cloud providers in order and falls back to the local model.</p></div>
-        <div class="card"><h3>Your setup stays untouched</h3><p>Claude Code is pointed at the gateway only for the launch Bridgekit starts. Your global settings and existing OmniRoute are not modified.</p></div>
-        <div class="card"><h3>Private by design</h3><p>Everything listens on 127.0.0.1 behind a per-run token. No Bridgekit servers, no analytics. See the <a href="https://github.com/imredavid64-glitch/bridgekit/blob/main/PRIVACY.md">privacy notes</a>.</p></div>
+        <div class="card"><h3>Your setup stays untouched</h3><p>Claude Code is pointed at the gateway only for the launch Megalomanic starts. Your global settings and existing OmniRoute are not modified.</p></div>
+        <div class="card"><h3>Private by design</h3><p>Everything listens on 127.0.0.1 behind a per-run token. No Megalomanic servers, no analytics. See the <a href="https://github.com/imredavid64-glitch/megalomanic/blob/main/PRIVACY.md">privacy notes</a>.</p></div>
         <div class="card"><h3>Self-contained app</h3><p>The desktop app bundles its own Node.js and npm, so nothing needs to be installed first.</p></div>
       </div>
     </section>
@@ -106,7 +106,7 @@ footer a { color:var(--muted); }
       <p class="sub">Six steps, and you can re-run the wizard any time to add or change keys.</p>
       <ol class="steps">
         <li><b>Welcome</b><span>Checks memory, disk and what is already installed.</span></li>
-        <li><b>Install</b><span>Installs Claude Code and OmniRoute into Bridgekit's own folder.</span></li>
+        <li><b>Install</b><span>Installs Claude Code and OmniRoute into Megalomanic's own folder.</span></li>
         <li><b>Local model</b><span>Recommends a Qwen model for your hardware, installs Ollama and downloads and tests the model. Optional.</span></li>
         <li><b>Providers</b><span>Paste keys for any of 18 providers. Each has a "Get a key" link.</span></li>
         <li><b>Test connections</b><span>Checks every key and the local model.</span></li>
@@ -116,34 +116,34 @@ footer a { color:var(--muted); }
 
     <section id="download" aria-labelledby="dl">
       <h2 id="dl">Download</h2>
-      <p class="sub">Grab the latest build from the <a href="https://github.com/imredavid64-glitch/bridgekit/releases/latest">releases page</a>.</p>
+      <p class="sub">Grab the latest build from the <a href="https://github.com/imredavid64-glitch/megalomanic/releases/latest">releases page</a>.</p>
       <div class="scroll">
         <table>
           <thead><tr><th>OS</th><th>File</th></tr></thead>
           <tbody>
-            <tr><td>Windows 10/11</td><td>Bridgekit-Setup-&lt;version&gt;.exe (installer) or Bridgekit-&lt;version&gt;-portable.exe</td></tr>
-            <tr><td>macOS</td><td>Bridgekit-&lt;version&gt;-arm64.dmg (Apple Silicon) or -x64.dmg (Intel)</td></tr>
-            <tr><td>Linux</td><td>Bridgekit-&lt;version&gt;-x64.AppImage or .deb</td></tr>
+            <tr><td>Windows 10/11</td><td>Megalomanic-Setup-&lt;version&gt;.exe (installer) or Megalomanic-&lt;version&gt;-portable.exe</td></tr>
+            <tr><td>macOS</td><td>Megalomanic-&lt;version&gt;-arm64.dmg (Apple Silicon) or -x64.dmg (Intel)</td></tr>
+            <tr><td>Linux</td><td>Megalomanic-&lt;version&gt;-x64.AppImage or .deb</td></tr>
           </tbody>
         </table>
       </div>
       <p class="note">Builds are unsigned for now. Windows SmartScreen shows "Windows protected your PC": click <i>More info</i>, then <i>Run anyway</i>. On macOS, right-click the app and choose <i>Open</i> the first time.</p>
       <p>Prefer the terminal? Needs Node.js 22.22.2 or newer:</p>
-      <pre>npx github:imredavid64-glitch/bridgekit</pre>
+      <pre>npx github:imredavid64-glitch/megalomanic</pre>
     </section>
 
     <section id="faq" aria-labelledby="faq-h">
       <h2 id="faq-h">FAQ</h2>
-      <details><summary>Where are my API keys stored?</summary><p>You paste them into a page served from 127.0.0.1. Bridgekit forwards them to the OmniRoute gateway it runs locally, which stores them in <code>~/.bridgekit/omniroute-data</code>. Delete <code>~/.bridgekit</code> to remove everything.</p></details>
+      <details><summary>Where are my API keys stored?</summary><p>You paste them into a page served from 127.0.0.1. Megalomanic forwards them to the OmniRoute gateway it runs locally, which stores them in <code>~/.megalomanic/omniroute-data</code>. Delete <code>~/.megalomanic</code> to remove everything.</p></details>
       <details><summary>Do I need a powerful computer?</summary><p>Only for the local model. Models range from a 1.4 GB download (4 GB RAM) to about 37 GB (48 GB+ RAM). A cloud-only setup needs very little. Small local models are much less capable than frontier cloud models, so adding at least one cloud key is recommended.</p></details>
-      <details><summary>Does it change my existing Claude Code or OmniRoute?</summary><p>No. Bridgekit uses its own data folder and its own port (default 20228), and sets environment variables only for the Claude Code it launches.</p></details>
-      <details><summary>Is this official?</summary><p>No. Bridgekit is an independent open-source project, not affiliated with or endorsed by Anthropic, Ollama, OmniRoute, Alibaba/Qwen or any listed provider. "Claude" and "Claude Code" are trademarks of Anthropic.</p></details>
-      <details><summary>Something broke. Where are the logs?</summary><p>In <code>~/.bridgekit/logs/</code>. Run <code>bridgekit doctor</code> for a health report, or <a href="https://github.com/imredavid64-glitch/bridgekit/issues">open an issue</a>.</p></details>
+      <details><summary>Does it change my existing Claude Code or OmniRoute?</summary><p>No. Megalomanic uses its own data folder and its own port (default 20228), and sets environment variables only for the Claude Code it launches.</p></details>
+      <details><summary>Is this official?</summary><p>No. Megalomanic is an independent open-source project, not affiliated with or endorsed by Anthropic, Ollama, OmniRoute, Alibaba/Qwen or any listed provider. "Claude" and "Claude Code" are trademarks of Anthropic.</p></details>
+      <details><summary>Something broke. Where are the logs?</summary><p>In <code>~/.megalomanic/logs/</code>. Run <code>megalomanic doctor</code> for a health report, or <a href="https://github.com/imredavid64-glitch/megalomanic/issues">open an issue</a>.</p></details>
     </section>
   </main>
 
   <footer>
-    <p>MIT licensed. <a href="https://github.com/imredavid64-glitch/bridgekit">Source</a> · <a href="https://github.com/imredavid64-glitch/bridgekit/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/imredavid64-glitch/bridgekit/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a> · <a href="https://github.com/imredavid64-glitch/bridgekit/blob/main/CHANGELOG.md">Changelog</a> · <a href="mailto:imredavid64@gmail.com">Contact</a></p>
+    <p>MIT licensed. <a href="https://github.com/imredavid64-glitch/megalomanic">Source</a> · <a href="https://github.com/imredavid64-glitch/megalomanic/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/imredavid64-glitch/megalomanic/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a> · <a href="https://github.com/imredavid64-glitch/megalomanic/blob/main/CHANGELOG.md">Changelog</a> · <a href="mailto:imredavid64@gmail.com">Contact</a></p>
   </footer>
 </div>
 </body>

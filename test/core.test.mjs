@@ -4,7 +4,7 @@ import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 
-process.env.BRIDGEKIT_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'bk-test-'));
+process.env.MEGALOMANIC_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'bk-test-'));
 
 const { recommendModel, derivedName, isValidTag, contextFor } = await import('../src/models.mjs');
 const { sanitizeProviderInput, suggestModels, publicCatalog } = await import('../src/providers.mjs');
@@ -28,8 +28,8 @@ test('recommendModel scales with RAM and disk', () => {
 test('context size and derived names', () => {
   assert.equal(contextFor(8), 16384);
   assert.equal(contextFor(16), 32768);
-  assert.equal(derivedName('qwen3:8b'), 'bridgekit-qwen3-8b');
-  assert.equal(derivedName('qwen4:35b-a3b'), 'bridgekit-qwen4-35b-a3b');
+  assert.equal(derivedName('qwen3:8b'), 'megalomanic-qwen3-8b');
+  assert.equal(derivedName('qwen4:35b-a3b'), 'megalomanic-qwen4-35b-a3b');
 });
 
 test('isValidTag rejects junk', () => {
@@ -84,11 +84,11 @@ test('findSecretString finds the new key and ignores masked values', () => {
 });
 
 test('buildClaudeEnv points Claude Code at the gateway and blanks the real key', () => {
-  const e = buildClaudeEnv({ port: 20228, clientKey: 'sk-client', model: 'bridgekit' });
+  const e = buildClaudeEnv({ port: 20228, clientKey: 'sk-client', model: 'megalomanic' });
   assert.equal(e.ANTHROPIC_BASE_URL, 'http://127.0.0.1:20228');
   assert.equal(e.ANTHROPIC_AUTH_TOKEN, 'sk-client');
   assert.equal(e.ANTHROPIC_API_KEY, '');
-  assert.equal(e.ANTHROPIC_MODEL, 'bridgekit');
+  assert.equal(e.ANTHROPIC_MODEL, 'megalomanic');
 });
 
 test('state and secrets persist; secrets are generated once', () => {
@@ -99,7 +99,7 @@ test('state and secrets persist; secrets are generated once', () => {
   updateState({ localModel: 'x' });
   assert.equal(loadState().localModel, 'x');
   if (process.platform !== 'win32') {
-    const mode = fs.statSync(path.join(process.env.BRIDGEKIT_HOME, 'secrets.json')).mode & 0o777;
+    const mode = fs.statSync(path.join(process.env.MEGALOMANIC_HOME, 'secrets.json')).mode & 0o777;
     assert.equal(mode, 0o600);
   }
 });
@@ -113,20 +113,20 @@ test('server: static UI is open, API needs token + sane Host/Origin, POST needs 
     assert.match(home.headers.get('content-security-policy'), /default-src 'none'/);
 
     assert.equal((await fetch(base + '/api/status')).status, 401);
-    assert.equal((await fetch(base + '/api/status', { headers: { 'x-bridgekit-token': 'wrong' } })).status, 401);
+    assert.equal((await fetch(base + '/api/status', { headers: { 'x-megalomanic-token': 'wrong' } })).status, 401);
 
-    const ok = await fetch(base + '/api/status', { headers: { 'x-bridgekit-token': token } });
+    const ok = await fetch(base + '/api/status', { headers: { 'x-megalomanic-token': token } });
     assert.equal(ok.status, 200);
     const j = await ok.json();
     assert.ok(j.catalog.length > 10 && j.system.ramGB > 0);
 
-    const evilOrigin = await fetch(base + '/api/status', { headers: { 'x-bridgekit-token': token, origin: 'https://evil.example' } });
+    const evilOrigin = await fetch(base + '/api/status', { headers: { 'x-megalomanic-token': token, origin: 'https://evil.example' } });
     assert.equal(evilOrigin.status, 403);
 
     // DNS-rebinding style Host header
     const http = await import('node:http');
     const status = await new Promise((resolve) => {
-      const req = http.request({ host: '127.0.0.1', port, path: '/api/status', headers: { host: 'evil.example', 'x-bridgekit-token': token } }, (r) => {
+      const req = http.request({ host: '127.0.0.1', port, path: '/api/status', headers: { host: 'evil.example', 'x-megalomanic-token': token } }, (r) => {
         r.resume();
         resolve(r.statusCode);
       });
@@ -134,19 +134,19 @@ test('server: static UI is open, API needs token + sane Host/Origin, POST needs 
     });
     assert.equal(status, 403);
 
-    const notJson = await fetch(base + '/api/step/test', { method: 'POST', headers: { 'x-bridgekit-token': token, 'content-type': 'text/plain' }, body: '{}' });
+    const notJson = await fetch(base + '/api/step/test', { method: 'POST', headers: { 'x-megalomanic-token': token, 'content-type': 'text/plain' }, body: '{}' });
     assert.equal(notJson.status, 415);
 
     const badProv = await fetch(base + '/api/step/configure', {
       method: 'POST',
-      headers: { 'x-bridgekit-token': token, 'content-type': 'application/json' },
+      headers: { 'x-megalomanic-token': token, 'content-type': 'application/json' },
       body: JSON.stringify({ providers: [{ id: 'nope', apiKey: 'sk-abcdefghij' }] }),
     });
     assert.equal(badProv.status, 400);
 
     const badModel = await fetch(base + '/api/step/model', {
       method: 'POST',
-      headers: { 'x-bridgekit-token': token, 'content-type': 'application/json' },
+      headers: { 'x-megalomanic-token': token, 'content-type': 'application/json' },
       body: JSON.stringify({ tag: 'evil:model' }),
     });
     assert.equal(badModel.status, 400);
@@ -164,9 +164,9 @@ test('server: health route streams NDJSON and reports no providers before setup'
   const { server, port, token } = await startServer();
   try {
     assert.ok(!loadSecrets()?.clientKey, 'precondition: setup has not been completed in the test home');
-    const headers = { 'x-bridgekit-token': token, 'content-type': 'application/json' };
+    const headers = { 'x-megalomanic-token': token, 'content-type': 'application/json' };
     // The UI used to GET this route, which 404s; it must be a streamed POST.
-    const get = await fetch(`http://127.0.0.1:${port}/api/health/providers`, { headers: { 'x-bridgekit-token': token } });
+    const get = await fetch(`http://127.0.0.1:${port}/api/health/providers`, { headers: { 'x-megalomanic-token': token } });
     assert.equal(get.status, 404);
 
     const r = await fetch(`http://127.0.0.1:${port}/api/health/providers`, { method: 'POST', headers, body: '{}' });

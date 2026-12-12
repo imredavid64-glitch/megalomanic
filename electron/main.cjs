@@ -1,6 +1,6 @@
 /**
- * Bridgekit Electron wrapper
- * Bundles Node.js + Bridgekit source, runs the setup wizard in a native window.
+ * Megalomanic Electron wrapper
+ * Bundles Node.js + Megalomanic source, runs the setup wizard in a native window.
  */
 const { app, BrowserWindow, Tray, Menu, nativeImage, dialog, shell, ipcMain } = require('electron');
 const path = require('path');
@@ -11,17 +11,17 @@ const crypto = require('crypto');
 
 let mainWindow = null;
 let tray = null;
-let bridgekitProcess = null;
-let bridgekitUrl = null;
-let bridgekitToken = null;
+let megalomanicProcess = null;
+let megalomanicUrl = null;
+let megalomanicToken = null;
 let isQuitting = false;
 
 // Must run before the app is ready. Software rendering is plenty for a form wizard and avoids GPU-driver issues.
 app.disableHardwareAcceleration();
 
-const APP_NAME = 'Bridgekit';
-const USER_DATA_DIR = path.join(app.getPath('userData'), 'bridgekit-runtime');
-const BRIDGEKIT_HOME = path.join(USER_DATA_DIR, 'home');
+const APP_NAME = 'Megalomanic';
+const USER_DATA_DIR = path.join(app.getPath('userData'), 'megalomanic-runtime');
+const MEGALOMANIC_HOME = path.join(USER_DATA_DIR, 'home');
 const LOG_FILE = path.join(app.getPath('userData'), 'logs', 'main.log');
 
 // Auto-updater: optional. Only active in installed builds (not dev, not the portable exe,
@@ -69,10 +69,10 @@ function log(msg) {
 
 function ensureDirs() {
   if (!fs.existsSync(USER_DATA_DIR)) fs.mkdirSync(USER_DATA_DIR, { recursive: true });
-  if (!fs.existsSync(BRIDGEKIT_HOME)) fs.mkdirSync(BRIDGEKIT_HOME, { recursive: true });
+  if (!fs.existsSync(MEGALOMANIC_HOME)) fs.mkdirSync(MEGALOMANIC_HOME, { recursive: true });
 }
 
-function getBundledBridgekitPath() {
+function getBundledMegalomanicPath() {
   // Dev: the project root. Packaged: bin/src/ui are asar-unpacked so the child process gets
   // a real directory to run in (a cwd inside app.asar is not a real directory).
   return app.isPackaged ? path.join(process.resourcesPath, 'app.asar.unpacked') : path.join(__dirname, '..');
@@ -80,7 +80,7 @@ function getBundledBridgekitPath() {
 
 /**
  * Packaged builds ship an official Node runtime in resources/node so users need no Node/npm.
- * Returns { nodeExe, binDir } to run Bridgekit with and to prepend to PATH (so the installer's
+ * Returns { nodeExe, binDir } to run Megalomanic with and to prepend to PATH (so the installer's
  * `npm install` finds the bundled npm). In dev we fall back to the Node on PATH.
  */
 function getNodeRuntime() {
@@ -95,25 +95,25 @@ function getNodeRuntime() {
   return { nodeExe: process.platform === 'win32' ? 'node.exe' : 'node', binDir: null };
 }
 
-async function startBridgekit() {
-  const bridgekitPath = getBundledBridgekitPath();
-  log(`Starting Bridgekit from: ${bridgekitPath}`);
+async function startMegalomanic() {
+  const megalomanicPath = getBundledMegalomanicPath();
+  log(`Starting Megalomanic from: ${megalomanicPath}`);
 
   const { nodeExe, binDir } = getNodeRuntime();
-  const entryPoint = path.join(bridgekitPath, 'bin', 'bridgekit.mjs');
+  const entryPoint = path.join(megalomanicPath, 'bin', 'megalomanic.mjs');
 
   if (!fs.existsSync(entryPoint)) {
-    throw new Error(`Bridgekit entry point not found: ${entryPoint}`);
+    throw new Error(`Megalomanic entry point not found: ${entryPoint}`);
   }
 
-  const env = { ...process.env, BRIDGEKIT_HOME, NODE_ENV: 'production' };
+  const env = { ...process.env, MEGALOMANIC_HOME, NODE_ENV: 'production' };
   delete env.ELECTRON_RUN_AS_NODE;
   if (binDir) env.PATH = binDir + path.delimiter + (process.env.PATH || '');
   log(`Using Node runtime: ${nodeExe}`);
 
   return new Promise((resolve, reject) => {
-    bridgekitProcess = spawn(nodeExe, [entryPoint, '--no-open'], {
-      cwd: bridgekitPath,
+    megalomanicProcess = spawn(nodeExe, [entryPoint, '--no-open'], {
+      cwd: megalomanicPath,
       env,
       windowsHide: true,
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -129,57 +129,57 @@ async function startBridgekit() {
         resolved = true;
         const port = urlMatch[1];
         const token = urlMatch[2];
-        bridgekitUrl = `http://127.0.0.1:${port}`;
-        bridgekitToken = token;
-        const fullUrl = `${bridgekitUrl}/?t=${token}`;
-        log(`Bridgekit wizard ready at ${fullUrl}`);
+        megalomanicUrl = `http://127.0.0.1:${port}`;
+        megalomanicToken = token;
+        const fullUrl = `${megalomanicUrl}/?t=${token}`;
+        log(`Megalomanic wizard ready at ${fullUrl}`);
         resolve(fullUrl);
       }
     };
 
-    bridgekitProcess.stdout.on('data', (data) => {
-      log(`[bridgekit] ${data.toString().trim()}`);
+    megalomanicProcess.stdout.on('data', (data) => {
+      log(`[megalomanic] ${data.toString().trim()}`);
       checkReady(data);
     });
 
-    bridgekitProcess.stderr.on('data', (data) => {
-      log(`[bridgekit:err] ${data.toString().trim()}`);
+    megalomanicProcess.stderr.on('data', (data) => {
+      log(`[megalomanic:err] ${data.toString().trim()}`);
       checkReady(data);
     });
 
-    bridgekitProcess.on('error', (err) => {
+    megalomanicProcess.on('error', (err) => {
       if (!resolved) reject(err);
-      log(`Bridgekit process error: ${err.message}`);
+      log(`Megalomanic process error: ${err.message}`);
     });
 
-    bridgekitProcess.on('exit', (code) => {
-      log(`Bridgekit process exited with code ${code}`);
-      bridgekitProcess = null;
-      bridgekitUrl = null;
-      bridgekitToken = null;
-      if (!resolved) reject(new Error(`Bridgekit exited early (code ${code})`));
+    megalomanicProcess.on('exit', (code) => {
+      log(`Megalomanic process exited with code ${code}`);
+      megalomanicProcess = null;
+      megalomanicUrl = null;
+      megalomanicToken = null;
+      if (!resolved) reject(new Error(`Megalomanic exited early (code ${code})`));
     });
 
     // Timeout after 180 seconds
     setTimeout(() => {
       if (!resolved) {
-        reject(new Error('Bridgekit did not become ready in time'));
+        reject(new Error('Megalomanic did not become ready in time'));
       }
     }, 180000);
   });
 }
 
-function stopBridgekit() {
-  if (bridgekitProcess) {
-    log('Stopping Bridgekit…');
+function stopMegalomanic() {
+  if (megalomanicProcess) {
+    log('Stopping Megalomanic…');
     if (process.platform === 'win32') {
-      spawn('taskkill', ['/PID', String(bridgekitProcess.pid), '/T', '/F'], { stdio: 'ignore' });
+      spawn('taskkill', ['/PID', String(megalomanicProcess.pid), '/T', '/F'], { stdio: 'ignore' });
     } else {
-      bridgekitProcess.kill('SIGTERM');
+      megalomanicProcess.kill('SIGTERM');
     }
-    bridgekitProcess = null;
-    bridgekitUrl = null;
-    bridgekitToken = null;
+    megalomanicProcess = null;
+    megalomanicUrl = null;
+    megalomanicToken = null;
   }
 }
 
@@ -235,13 +235,13 @@ function createTray() {
 
   const contextMenu = Menu.buildFromTemplate([
     {
-      label: 'Open Bridgekit',
+      label: 'Open Megalomanic',
       click: () => {
         if (mainWindow) {
           mainWindow.show();
           mainWindow.focus();
-        } else if (bridgekitUrl) {
-          createWindow(`${bridgekitUrl}/?t=${bridgekitToken}`);
+        } else if (megalomanicUrl) {
+          createWindow(`${megalomanicUrl}/?t=${megalomanicToken}`);
         } else {
           startApp();
         }
@@ -250,14 +250,14 @@ function createTray() {
     {
       label: 'Launch Claude Code',
       click: async () => {
-        if (!bridgekitUrl || !bridgekitToken) {
-          dialog.showErrorBox('Not ready', 'Bridgekit is not running yet. Please open it first.');
+        if (!megalomanicUrl || !megalomanicToken) {
+          dialog.showErrorBox('Not ready', 'Megalomanic is not running yet. Please open it first.');
           return;
         }
         try {
-          const res = await fetch(`${bridgekitUrl}/api/launch`, {
+          const res = await fetch(`${megalomanicUrl}/api/launch`, {
             method: 'POST',
-            headers: { 'x-bridgekit-token': bridgekitToken, 'content-type': 'application/json' },
+            headers: { 'x-megalomanic-token': megalomanicToken, 'content-type': 'application/json' },
             body: JSON.stringify({}),
           });
           const j = await res.json();
@@ -289,8 +289,8 @@ function createTray() {
     if (mainWindow) {
       mainWindow.show();
       mainWindow.focus();
-    } else if (bridgekitUrl) {
-      createWindow(`${bridgekitUrl}/?t=${bridgekitToken}`);
+    } else if (megalomanicUrl) {
+      createWindow(`${megalomanicUrl}/?t=${megalomanicToken}`);
     } else {
       startApp();
     }
@@ -300,12 +300,12 @@ function createTray() {
 async function startApp() {
   ensureDirs();
   try {
-    const url = await startBridgekit();
+    const url = await startMegalomanic();
     if (!mainWindow) createWindow(url);
     else mainWindow.loadURL(url);
   } catch (err) {
-    log(`Failed to start Bridgekit: ${err.message}`);
-    dialog.showErrorBox('Bridgekit failed to start', err.message);
+    log(`Failed to start Megalomanic: ${err.message}`);
+    dialog.showErrorBox('Megalomanic failed to start', err.message);
   }
 }
 
@@ -331,7 +331,7 @@ app.whenReady().then(async () => {
   setupUpdater();
   checkForUpdates();
 
-  // Start Bridgekit
+  // Start Megalomanic
   await startApp();
 });
 
@@ -339,27 +339,27 @@ app.on('window-all-closed', () => {
   // On macOS, keep running in tray
   if (process.platform !== 'darwin') {
     isQuitting = true;
-    stopBridgekit();
+    stopMegalomanic();
     app.quit();
   }
 });
 
 app.on('before-quit', () => {
   isQuitting = true;
-  stopBridgekit();
+  stopMegalomanic();
 });
 
 app.on('activate', () => {
-  if (mainWindow === null && bridgekitUrl) {
-    createWindow(`${bridgekitUrl}/?t=${bridgekitToken}`);
+  if (mainWindow === null && megalomanicUrl) {
+    createWindow(`${megalomanicUrl}/?t=${megalomanicToken}`);
   }
 });
 
 // IPC handlers
 ipcMain.handle('get-version', () => app.getVersion());
-ipcMain.handle('get-bridgekit-url', () => bridgekitUrl ? `${bridgekitUrl}/?t=${bridgekitToken}` : null);
-ipcMain.on('restart-bridgekit', () => {
-  stopBridgekit();
+ipcMain.handle('get-megalomanic-url', () => megalomanicUrl ? `${megalomanicUrl}/?t=${megalomanicToken}` : null);
+ipcMain.on('restart-megalomanic', () => {
+  stopMegalomanic();
   startApp();
 });
 ipcMain.on('install-update', () => {

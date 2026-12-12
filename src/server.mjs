@@ -195,7 +195,7 @@ export async function startServer({ port = 0, onShutdown } = {}) {
 
     if (p === '/api/launch') {
       const ok = openClaudeInTerminal();
-      return json(res, ok ? 200 : 500, ok ? { ok: true } : { error: 'Could not open a terminal. Use the launcher on your Desktop, or run: bridgekit launch' });
+      return json(res, ok ? 200 : 500, ok ? { ok: true } : { error: 'Could not open a terminal. Use the launcher on your Desktop, or run: megalomanic launch' });
     }
     if (p === '/api/shortcut') {
       const dest = addDesktopShortcut();
@@ -259,7 +259,7 @@ export async function startServer({ port = 0, onShutdown } = {}) {
 
       if (url.pathname.startsWith('/api/')) {
         if (!originOk(req)) return json(res, 403, { error: 'Bad origin' });
-        if (req.headers['x-bridgekit-token'] !== token) return json(res, 401, { error: 'Missing or wrong session token. Reopen Bridgekit.' });
+        if (req.headers['x-megalomanic-token'] !== token) return json(res, 401, { error: 'Missing or wrong session token. Reopen Megalomanic.' });
         return await route(req, res, url);
       }
 

@@ -10,7 +10,7 @@ import { startGateway, stopGateway, base } from './omniroute.mjs';
 import { ensureOllamaRunning } from './ollama.mjs';
 import { IS_WIN, IS_MAC, which } from './util.mjs';
 
-const ENTRY = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'bridgekit.mjs');
+const ENTRY = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'megalomanic.mjs');
 
 /**
  * Environment that points Claude Code at the gateway. Applied to the child process only,
@@ -30,17 +30,17 @@ export function buildClaudeEnv({ port, clientKey, model }) {
   };
 }
 
-/** `bridgekit launch`: start what's needed, run Claude Code in the foreground, clean up. */
+/** `megalomanic launch`: start what's needed, run Claude Code in the foreground, clean up. */
 export async function launchClaude(args = []) {
   const st = loadState();
   const secrets = loadSecrets();
   if (!secrets?.clientKey || !st.steps?.configured) {
-    console.error('Bridgekit is not set up yet. Run `bridgekit` and finish the guided setup first.');
+    console.error('Megalomanic is not set up yet. Run `megalomanic` and finish the guided setup first.');
     return 1;
   }
   const claude = findClaude();
   if (!claude) {
-    console.error('Claude Code was not found. Run `bridgekit` to repair the setup.');
+    console.error('Claude Code was not found. Run `megalomanic` to repair the setup.');
     return 1;
   }
 
@@ -80,12 +80,12 @@ export function writeLauncherScripts() {
   const p = ensureDirs();
   const node = process.execPath;
   if (IS_WIN) {
-    const f = path.join(p.bin, 'Claude Code (Bridgekit).cmd');
-    fs.writeFileSync(f, `@echo off\r\ntitle Claude Code (Bridgekit)\r\n"${node}" "${ENTRY}" launch %*\r\nif errorlevel 1 pause\r\n`);
+    const f = path.join(p.bin, 'Claude Code (Megalomanic).cmd');
+    fs.writeFileSync(f, `@echo off\r\ntitle Claude Code (Megalomanic)\r\n"${node}" "${ENTRY}" launch %*\r\nif errorlevel 1 pause\r\n`);
     return f;
   }
   const ext = IS_MAC ? 'command' : 'sh';
-  const f = path.join(p.bin, `claude-code-bridgekit.${ext}`);
+  const f = path.join(p.bin, `claude-code-megalomanic.${ext}`);
   fs.writeFileSync(f, `#!/bin/sh\nexec "${node}" "${ENTRY}" launch "$@"\n`, { mode: 0o755 });
   fs.chmodSync(f, 0o755);
   return f;

@@ -46,7 +46,7 @@ function shellQuote(arg) {
 
 /**
  * Run a command, streaming each output line to onLine. Resolves { code, out }.
- * Arguments are fixed by Bridgekit (never user text), so the Windows shell path is safe.
+ * Arguments are fixed by Megalomanic (never user text), so the Windows shell path is safe.
  */
 export function run(cmd, args = [], { cwd, env, onLine, shell, timeoutMs } = {}) {
   return new Promise((resolve) => {

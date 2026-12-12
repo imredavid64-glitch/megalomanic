@@ -1,4 +1,4 @@
-// Bridgekit wizard. Vanilla JS, no innerHTML with dynamic data (everything goes through h()).
+// Megalomanic wizard. Vanilla JS, no innerHTML with dynamic data (everything goes through h()).
 const params = new URLSearchParams(location.search);
 let TOKEN = params.get('t') || '';
 if (TOKEN) history.replaceState(null, '', location.pathname); // keep the token out of history/URL
@@ -35,7 +35,7 @@ function say(msg, isErr = false) {
 async function api(path, body) {
   const r = await fetch(path, {
     method: body === undefined ? 'GET' : 'POST',
-    headers: { 'x-bridgekit-token': TOKEN, ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
+    headers: { 'x-megalomanic-token': TOKEN, ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const j = await r.json().catch(() => ({}));
@@ -47,7 +47,7 @@ async function api(path, body) {
 async function stream(path, body, on) {
   const r = await fetch(path, {
     method: 'POST',
-    headers: { 'x-bridgekit-token': TOKEN, 'content-type': 'application/json' },
+    headers: { 'x-megalomanic-token': TOKEN, 'content-type': 'application/json' },
     body: JSON.stringify(body || {}),
   });
   if (!r.ok) {
@@ -146,7 +146,7 @@ function viewWelcome() {
     row('Claude Code', s.claude.installed ? status.claudeVersion || 'Installed' : 'Will be installed', yes(s.claude.installed)),
     row('Model gateway (OmniRoute)', s.omniroute.installed ? 'Installed' : 'Will be installed', yes(s.omniroute.installed)),
     row('Ollama (local models)', s.ollama.installed ? (s.ollama.running ? 'Installed and running' : 'Installed') : 'Optional — installed in the “Local model” step', s.ollama.installed ? yes(true) : h('span', { class: 'tag warn' }, 'Optional')),
-    !s.npm ? h('div', { class: 'banner err' }, 'npm was not found. Install Node.js from nodejs.org (it includes npm), then reopen Bridgekit.') : null,
+    !s.npm ? h('div', { class: 'banner err' }, 'npm was not found. Install Node.js from nodejs.org (it includes npm), then reopen Megalomanic.') : null,
     s.freeDiskGB != null && s.freeDiskGB < 5 ? h('div', { class: 'banner' }, 'You have very little free disk space. Downloads may fail.') : null,
     nav({ back: false, next: () => go(1), nextLabel: 'Get started', nextDisabled: !s.npm })
   );
@@ -191,7 +191,7 @@ function viewInstall() {
     'div',
     {},
     h('h1', {}, 'Install the essentials'),
-    h('p', { class: 'lead' }, 'These are installed into Bridgekit’s own folder. Nothing else on your computer is changed.'),
+    h('p', { class: 'lead' }, 'These are installed into Megalomanic’s own folder. Nothing else on your computer is changed.'),
     ...items.map(([, label, ok]) => h('div', { class: 'card row' }, h('h2', {}, label), yes(ok))),
     h('div', { class: 'actions' }, btn),
     out,
@@ -310,7 +310,7 @@ function viewProviders() {
     grid,
     out,
     h('details', { class: 'muted' }, h('summary', {}, 'Where are my keys stored?'),
-      h('p', {}, 'Bridgekit forwards each key straight to the gateway (OmniRoute) running on 127.0.0.1, which keeps it in its own data folder inside ~/.bridgekit. Bridgekit itself never saves or logs your keys, and nothing is sent anywhere except to the provider you pasted the key for.')),
+      h('p', {}, 'Megalomanic forwards each key straight to the gateway (OmniRoute) running on 127.0.0.1, which keeps it in its own data folder inside ~/.megalomanic. Megalomanic itself never saves or logs your keys, and nothing is sent anywhere except to the provider you pasted the key for.')),
     h('div', { class: 'actions' }, h('button', { onclick: () => go(2), disabled: working }, 'Back'), btn)
   );
 }
@@ -373,7 +373,7 @@ function viewHealth() {
   }
   if (healthState == null) setTimeout(runHealth, 0);
   else paint();
-  return h('div', {}, h('h1', {}, 'Test your provider connections'), h('p', { class: 'lead' }, 'Bridgekit will send a quick test request to each provider you configured. This verifies the keys work end-to-end.'), box);
+  return h('div', {}, h('h1', {}, 'Test your provider connections'), h('p', { class: 'lead' }, 'Megalomanic will send a quick test request to each provider you configured. This verifies the keys work end-to-end.'), box);
 }
 
 /* ---------- Step 5: Finish ---------- */
@@ -404,15 +404,15 @@ function viewFinish() {
     'div',
     {},
     h('h1', {}, ok ? 'You’re all set 🎉' : 'Almost there'),
-    h('p', { class: 'lead' }, 'Claude Code is wired to your gateway. Your normal Claude Code settings were not touched — use the Bridgekit launcher below.'),
+    h('p', { class: 'lead' }, 'Claude Code is wired to your gateway. Your normal Claude Code settings were not touched — use the Megalomanic launcher below.'),
     box,
     h('div', { class: 'actions' },
       h('button', { class: 'primary', disabled: !ok, onclick: async () => { try { await api('/api/launch', {}); say('Opened a terminal window with Claude Code.'); } catch (e) { say(e.message, true); } } }, 'Open Claude Code'),
-      h('button', { disabled: !ok, onclick: async () => { try { const r = await api('/api/shortcut', {}); say(r.ok ? `Shortcut added: ${r.path}` : 'No Desktop folder found. Use “bridgekit launch” in a terminal.'); } catch (e) { say(e.message, true); } } }, 'Add Desktop shortcut'),
+      h('button', { disabled: !ok, onclick: async () => { try { const r = await api('/api/shortcut', {}); say(r.ok ? `Shortcut added: ${r.path}` : 'No Desktop folder found. Use “megalomanic launch” in a terminal.'); } catch (e) { say(e.message, true); } } }, 'Add Desktop shortcut'),
       h('button', { onclick: () => go(3) }, 'Add or change keys'),
-      h('button', { onclick: async () => { try { await api('/api/shutdown', {}); } catch {} document.body.replaceChildren(h('main', { class: 'main' }, h('h1', {}, 'Bridgekit closed'), h('p', { class: 'lead' }, 'You can close this tab. Next time, use the Desktop shortcut or run “bridgekit launch”.'))); } }, 'Close setup')
+      h('button', { onclick: async () => { try { await api('/api/shutdown', {}); } catch {} document.body.replaceChildren(h('main', { class: 'main' }, h('h1', {}, 'Megalomanic closed'), h('p', { class: 'lead' }, 'You can close this tab. Next time, use the Desktop shortcut or run “megalomanic launch”.'))); } }, 'Close setup')
     ),
-    h('p', { class: 'muted' }, 'Later, run “bridgekit launch” in any terminal, or “bridgekit” again to change providers.')
+    h('p', { class: 'muted' }, 'Later, run “megalomanic launch” in any terminal, or “megalomanic” again to change providers.')
   );
   return view;
 }
@@ -431,6 +431,6 @@ function render(keepScroll) {
     render();
   } catch (e) {
     say(e.message, true);
-    view.replaceChildren(h('h1', {}, 'Can’t reach Bridgekit'), h('p', { class: 'lead' }, 'Close this tab and run “bridgekit” again to get a fresh link.'));
+    view.replaceChildren(h('h1', {}, 'Can’t reach Megalomanic'), h('p', { class: 'lead' }, 'Close this tab and run “megalomanic” again to get a fresh link.'));
   }
 })();

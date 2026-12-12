@@ -12,7 +12,7 @@ function readJson(file, fallback) {
 
 /** Non-secret progress, shown in the UI. */
 export function loadState() {
-  return readJson(paths().state, { steps: {}, localModel: null, comboName: 'bridgekit', port: null });
+  return readJson(paths().state, { steps: {}, localModel: null, comboName: 'megalomanic', port: null });
 }
 
 export function saveState(state) {

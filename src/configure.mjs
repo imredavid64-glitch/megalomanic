@@ -4,8 +4,8 @@ import { suggestModels, PROVIDERS } from './providers.mjs';
 
 /**
  * Push the user's choices into the private gateway:
- *   providers (keys) → client key → a "bridgekit" combo that Claude Code uses as its model.
- * Provider keys are passed straight through and never stored or logged by Bridgekit.
+ *   providers (keys) → client key → a "megalomanic" combo that Claude Code uses as its model.
+ * Provider keys are passed straight through and never stored or logged by Megalomanic.
  */
 export async function configureGateway({ providers, localModel, log }) {
   const { port } = await startGateway(log);
@@ -18,7 +18,7 @@ export async function configureGateway({ providers, localModel, log }) {
     const label = PROVIDERS.find((x) => x.id === p.id)?.name || p.id;
     log(`Connecting ${label} and checking the key…`);
     try {
-      const r = await gw.addProvider({ provider: p.id, apiKey: p.apiKey, name: `bridgekit-${p.id}` });
+      const r = await gw.addProvider({ provider: p.id, apiKey: p.apiKey, name: `megalomanic-${p.id}` });
       added.push(p.id);
       if (r.warning) {
         warnings.push(`${label}: ${r.warning}`);
@@ -43,7 +43,7 @@ export async function configureGateway({ providers, localModel, log }) {
   let clientKey = secrets.clientKey;
   if (!clientKey) {
     log('Creating a private access key for Claude Code…');
-    clientKey = await gw.createClientKey('bridgekit-claude-code');
+    clientKey = await gw.createClientKey('megalomanic-claude-code');
     saveSecrets({ ...secrets, clientKey });
   }
 

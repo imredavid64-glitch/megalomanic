@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in Bridgekit didn't work
+about: Something in Megalomanic didn't work
 labels: bug
 ---
 
@@ -11,8 +11,8 @@ labels: bug
 **Steps to reproduce**
 
 **Environment**
-- Bridgekit version:
+- Megalomanic version:
 - OS and version:
-- Desktop app, portable or `npx github:imredavid64-glitch/bridgekit`:
+- Desktop app, portable or `npx github:imredavid64-glitch/megalomanic`:
 
-**Output of `bridgekit doctor`** (remove anything private; never paste API keys)
+**Output of `megalomanic doctor`** (remove anything private; never paste API keys)

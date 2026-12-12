@@ -4,10 +4,10 @@
  */
 const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('bridgekit', {
+contextBridge.exposeInMainWorld('megalomanic', {
   getVersion: () => ipcRenderer.invoke('get-version'),
-  getBridgekitUrl: () => ipcRenderer.invoke('get-bridgekit-url'),
-  restartBridgekit: () => ipcRenderer.send('restart-bridgekit'),
+  getMegalomanicUrl: () => ipcRenderer.invoke('get-megalomanic-url'),
+  restartMegalomanic: () => ipcRenderer.send('restart-megalomanic'),
   installUpdate: () => ipcRenderer.send('install-update'),
   onLog: (callback) => {
     ipcRenderer.on('log', (_e, line) => callback(line));

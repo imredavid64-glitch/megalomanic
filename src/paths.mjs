@@ -2,9 +2,9 @@ import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
 
-/** Everything Bridgekit owns lives under one directory, separate from any other tool's config. */
+/** Everything Megalomanic owns lives under one directory, separate from any other tool's config. */
 export function homeDir() {
-  return process.env.BRIDGEKIT_HOME || path.join(os.homedir(), '.bridgekit');
+  return process.env.MEGALOMANIC_HOME || path.join(os.homedir(), '.megalomanic');
 }
 
 export function paths() {

@@ -3,7 +3,7 @@
  * Stage a minimal, clean app directory for electron-builder (build/app).
  *
  * Why: the repo root is an ESM package with dev tooling; the packaged desktop app needs only
- * the Electron main process, Bridgekit's own source (zero runtime deps), and electron-updater.
+ * the Electron main process, Megalomanic's own source (zero runtime deps), and electron-updater.
  * Staging keeps installers small and avoids bundling the build toolchain's node_modules.
  */
 import fs from 'node:fs';
@@ -33,13 +33,13 @@ fs.cpSync(path.join(root, 'electron', 'assets'), path.join(out, 'electron', 'ass
   filter: (src) => !/icon-(1024|512).png$/.test(src),
 });
 
-// No "type": main is CommonJS; Bridgekit's own files are .mjs so they stay ESM regardless.
+// No "type": main is CommonJS; Megalomanic's own files are .mjs so they stay ESM regardless.
 fs.writeFileSync(
   path.join(out, 'package.json'),
   JSON.stringify(
     {
-      name: 'bridgekit-desktop',
-      productName: 'Bridgekit',
+      name: 'megalomanic-desktop',
+      productName: 'Megalomanic',
       version: rootPkg.version,
       description: rootPkg.description,
       author: rootPkg.author,

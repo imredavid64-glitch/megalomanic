@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
-# Bridgekit smoke test: drives the real wizard API over HTTP, the same way the UI does.
+# Megalomanic smoke test: drives the real wizard API over HTTP, the same way the UI does.
 #
 #   ./scripts/smoke-test.sh status        # server + security checks only (fast, no installs; used in CI)
 #   ./scripts/smoke-test.sh cloud-only    # + installs claude/omniroute, configures the gateway, tests it
 #   ./scripts/smoke-test.sh qwen3-4b      # + installs Ollama, pulls the model (also qwen3-8b | qwen3-14b | qwen4-35b)
 #
-# Run the non-"status" modes on a clean VM: they install software. State goes to $BRIDGEKIT_HOME.
+# Run the non-"status" modes on a clean VM: they install software. State goes to $MEGALOMANIC_HOME.
 set -euo pipefail
 
 MODE="${1:-status}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-export BRIDGEKIT_HOME="${BRIDGEKIT_HOME:-$(mktemp -d)}"
-LOG="$BRIDGEKIT_HOME/smoke-server.log"
-mkdir -p "$BRIDGEKIT_HOME"
+export MEGALOMANIC_HOME="${MEGALOMANIC_HOME:-$(mktemp -d)}"
+LOG="$MEGALOMANIC_HOME/smoke-server.log"
+mkdir -p "$MEGALOMANIC_HOME"
 
 log() { echo "[smoke] $*"; }
 die() { log "FAIL: $*"; [[ -f "$LOG" ]] && tail -n 20 "$LOG"; exit 1; }
 
-node "$ROOT/bin/bridgekit.mjs" --no-open >"$LOG" 2>&1 &
+node "$ROOT/bin/megalomanic.mjs" --no-open >"$LOG" 2>&1 &
 SERVER_PID=$!
 trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
 
@@ -32,8 +32,8 @@ BASE="${URL%%\?*}"; BASE="${BASE%/}"
 TOKEN="${URL##*t=}"
 log "server up at $BASE"
 
-get()  { curl -sS -H "x-bridgekit-token: $TOKEN" "$BASE$1"; }
-post() { curl -sS -X POST -H "x-bridgekit-token: $TOKEN" -H 'content-type: application/json' -d "${2:-{\}}" "$BASE$1"; }
+get()  { curl -sS -H "x-megalomanic-token: $TOKEN" "$BASE$1"; }
+post() { curl -sS -X POST -H "x-megalomanic-token: $TOKEN" -H 'content-type: application/json' -d "${2:-{\}}" "$BASE$1"; }
 # Streaming steps answer with NDJSON; the last line must be {"type":"done"...}.
 step() {
   local out last
@@ -47,9 +47,9 @@ code() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
 
 # --- security checks ---
 [[ "$(code "$BASE/api/status")" == 401 ]] || die "/api/status must reject a missing token"
-[[ "$(code -H "x-bridgekit-token: $TOKEN" -H 'Origin: http://evil.example' "$BASE/api/status")" == 403 ]] || die "foreign Origin must be rejected"
+[[ "$(code -H "x-megalomanic-token: $TOKEN" -H 'Origin: http://evil.example' "$BASE/api/status")" == 403 ]] || die "foreign Origin must be rejected"
 [[ "$(code -H 'Host: evil.example' "$BASE/")" == 403 ]] || die "foreign Host must be rejected"
-[[ "$(code -X POST -H "x-bridgekit-token: $TOKEN" -d '{}' "$BASE/api/step/test")" == 415 ]] || die "non-JSON POST must be rejected"
+[[ "$(code -X POST -H "x-megalomanic-token: $TOKEN" -d '{}' "$BASE/api/step/test")" == 415 ]] || die "non-JSON POST must be rejected"
 [[ "$(code "$BASE/")" == 200 ]] || die "UI must be served"
 log "security checks ok"
 

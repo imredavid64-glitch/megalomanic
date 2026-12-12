@@ -1,6 +1,6 @@
 # Third-party software
 
-Bridgekit has no runtime npm dependencies. During setup it installs or drives the following separate programs on your computer. Each is governed by its own license and terms; Bridgekit does not bundle or redistribute them.
+Megalomanic has no runtime npm dependencies. During setup it installs or drives the following separate programs on your computer. Each is governed by its own license and terms; Megalomanic does not bundle or redistribute them.
 
 | Software | Installed from | Notes |
 |---|---|---|
@@ -9,4 +9,4 @@ Bridgekit has no runtime npm dependencies. During setup it installs or drives th
 | Ollama | ollama.com installer | MIT license. Installed only if you choose a local model. |
 | Qwen models | Ollama library | Licensed by their publisher (Qwen models are generally Apache-2.0; check each model page on ollama.com). |
 
-"Claude" and "Claude Code" are trademarks of Anthropic. Bridgekit is an independent project and is not affiliated with or endorsed by Anthropic, Ollama, OmniRoute, Alibaba/Qwen or any API provider listed in the setup.
+"Claude" and "Claude Code" are trademarks of Anthropic. Megalomanic is an independent project and is not affiliated with or endorsed by Anthropic, Ollama, OmniRoute, Alibaba/Qwen or any API provider listed in the setup.

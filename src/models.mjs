@@ -25,9 +25,9 @@ export function contextFor(totalRamGB) {
   return 16384;
 }
 
-/** Name of the derived Ollama model Bridgekit creates (base tag + bigger context). */
+/** Name of the derived Ollama model Megalomanic creates (base tag + bigger context). */
 export function derivedName(tag) {
-  return `bridgekit-${tag.replace(/[^a-zA-Z0-9]+/g, '-').replace(/-+$/, '').toLowerCase()}`;
+  return `megalomanic-${tag.replace(/[^a-zA-Z0-9]+/g, '-').replace(/-+$/, '').toLowerCase()}`;
 }
 
 /** Accept only well-formed Ollama tags typed in the UI. */

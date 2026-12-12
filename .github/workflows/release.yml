@@ -50,9 +50,9 @@ jobs:
           CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
       - uses: actions/upload-artifact@v4
         with:
-          name: bridgekit-windows
+          name: megalomanic-windows
           path: |
-            dist/Bridgekit-*.exe
+            dist/Megalomanic-*.exe
             dist/latest.yml
             dist/*.blockmap
           if-no-files-found: error
@@ -87,9 +87,9 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       - uses: actions/upload-artifact@v4
         with:
-          name: bridgekit-macos
+          name: megalomanic-macos
           path: |
-            dist/Bridgekit-*.dmg
+            dist/Megalomanic-*.dmg
             dist/latest-mac.yml
             dist/*.blockmap
           if-no-files-found: error
@@ -108,10 +108,10 @@ jobs:
       - run: npm run build:electron:linux
       - uses: actions/upload-artifact@v4
         with:
-          name: bridgekit-linux
+          name: megalomanic-linux
           path: |
-            dist/Bridgekit-*.AppImage
-            dist/Bridgekit-*.deb
+            dist/Megalomanic-*.AppImage
+            dist/Megalomanic-*.deb
             dist/latest-linux.yml
           if-no-files-found: error
 
@@ -148,7 +148,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: bridgekit-*
+          pattern: megalomanic-*
           path: dist
           merge-multiple: true
       - run: ls -la dist/

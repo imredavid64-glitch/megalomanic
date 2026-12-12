@@ -31,7 +31,7 @@ export function findOllama() {
   return which('ollama', ollamaExtraDirs());
 }
 
-/** Claude Code: a copy on PATH wins; otherwise the one Bridgekit installs privately. */
+/** Claude Code: a copy on PATH wins; otherwise the one Megalomanic installs privately. */
 export function findClaude() {
   const bin = path.join(paths().tools, 'node_modules', '.bin');
   return which('claude', [bin, path.join(os.homedir(), '.local', 'bin')]);

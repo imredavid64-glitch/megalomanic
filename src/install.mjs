@@ -85,7 +85,7 @@ async function npmInstall(spec, log) {
 
 export async function installClaude(log) {
   if (findClaude()) return { ok: true, message: 'Claude Code is already installed.' };
-  log('Installing Claude Code (private copy managed by Bridgekit)…');
+  log('Installing Claude Code (private copy managed by Megalomanic)…');
   await npmInstall(CLAUDE_SPEC, log);
   return findClaude()
     ? { ok: true, message: 'Claude Code installed.' }

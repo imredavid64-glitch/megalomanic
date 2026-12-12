@@ -37,7 +37,7 @@ function readPid() {
 let child = null; // set only when this process started the gateway
 
 /**
- * Start (or reuse) Bridgekit's private OmniRoute. Always loopback-only, always
+ * Start (or reuse) Megalomanic's private OmniRoute. Always loopback-only, always
  * requires an API key, always uses its own data dir + a port that is free right now,
  * so it can never collide with or read another OmniRoute install.
  * Returns { port, started }.
@@ -195,7 +195,7 @@ export class Gateway {
     return this.addProvider({
       provider: 'ollama-local',
       apiKey: 'ollama',
-      name: 'bridgekit-ollama',
+      name: 'megalomanic-ollama',
       extra: { providerSpecificData: { baseUrl } },
       skipTest: true,
     });

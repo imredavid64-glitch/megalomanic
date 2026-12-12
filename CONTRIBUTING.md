@@ -9,4 +9,4 @@ npm start                        # run the wizard from a checkout
 
 Desktop builds: `npm run build:electron:win|mac|linux` (downloads and checksum-verifies the bundled Node runtime, stages the app, runs electron-builder). Output goes to `dist/`.
 
-Guidelines: Bridgekit has zero runtime dependencies; keep it that way. Never log or persist the session token or API keys. `smoke-test.sh` modes other than `status` install software, so run them on a throwaway VM.
+Guidelines: Megalomanic has zero runtime dependencies; keep it that way. Never log or persist the session token or API keys. `smoke-test.sh` modes other than `status` install software, so run them on a throwaway VM.

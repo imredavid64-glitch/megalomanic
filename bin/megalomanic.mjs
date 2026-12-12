@@ -4,18 +4,18 @@ import { nodeOk, MIN_NODE } from '../src/system.mjs';
 const args = process.argv.slice(2);
 const cmd = args[0] && !args[0].startsWith('-') ? args[0] : 'setup';
 
-const HELP = `Bridgekit — guided setup for Claude Code + local Qwen + many cloud providers
+const HELP = `Megalomanic — guided setup for Claude Code + local Qwen + many cloud providers
 
 Usage:
-  bridgekit              open the guided setup in your browser
-  bridgekit launch       start Claude Code through your gateway (extra args go to Claude Code)
-  bridgekit stop         stop the background gateway
-  bridgekit doctor       print a quick health report
-  bridgekit --no-open    start the setup but don't open a browser (prints the link)
-  bridgekit --help       this text
+  megalomanic              open the guided setup in your browser
+  megalomanic launch       start Claude Code through your gateway (extra args go to Claude Code)
+  megalomanic stop         stop the background gateway
+  megalomanic doctor       print a quick health report
+  megalomanic --no-open    start the setup but don't open a browser (prints the link)
+  megalomanic --help       this text
 
 Environment:
-  BRIDGEKIT_HOME         where Bridgekit keeps its files (default ~/.bridgekit)
+  MEGALOMANIC_HOME         where Megalomanic keeps its files (default ~/.megalomanic)
 `;
 
 if (args.includes('--help') || args.includes('-h') || cmd === 'help') {
@@ -24,7 +24,7 @@ if (args.includes('--help') || args.includes('-h') || cmd === 'help') {
 }
 
 if (!nodeOk()) {
-  console.error(`Bridgekit needs Node.js ${MIN_NODE.join('.')} or newer (you have ${process.versions.node}).`);
+  console.error(`Megalomanic needs Node.js ${MIN_NODE.join('.')} or newer (you have ${process.versions.node}).`);
   console.error('Get the current LTS from https://nodejs.org and run this again.');
   process.exit(1);
 }
@@ -70,7 +70,7 @@ const { url, shutdown } = await startServer({
   onShutdown: () => setTimeout(() => process.exit(0), 200),
 });
 
-console.log('\n  Bridgekit setup is running.\n');
+console.log('\n  Megalomanic setup is running.\n');
 console.log(`  If your browser doesn't open, paste this link into it:\n  ${url}\n`);
 console.log('  Keep this window open while you set up. Press Ctrl+C to quit.\n');
 if (!args.includes('--no-open')) openBrowser(url);

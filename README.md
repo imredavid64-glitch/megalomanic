@@ -1,8 +1,8 @@
-# Bridgekit
+# Megalomanic
 
-[Website](https://imredavid64-glitch.github.io/bridgekit/) · [Releases](https://github.com/imredavid64-glitch/bridgekit/releases/latest) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+[Website](https://imredavid64-glitch.github.io/megalomanic/) · [Releases](https://github.com/imredavid64-glitch/megalomanic/releases/latest) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-A guided, point-and-click setup for **Claude Code** wired to a **local Qwen model (Ollama)** and an **OmniRoute gateway** that can route to many cloud providers. You paste your own API keys into a friendly local web page; Bridgekit does the rest.
+A guided, point-and-click setup for **Claude Code** wired to a **local Qwen model (Ollama)** and an **OmniRoute gateway** that can route to many cloud providers. You paste your own API keys into a friendly local web page; Megalomanic does the rest.
 
 ## Install
 
@@ -10,9 +10,9 @@ A guided, point-and-click setup for **Claude Code** wired to a **local Qwen mode
 
 | OS | File |
 |---|---|
-| Windows 10/11 | `Bridgekit-Setup-<version>.exe` (installer, auto-updates) or `Bridgekit-<version>-portable.exe` (no install; slow first start while it unpacks) |
-| macOS (Apple Silicon / Intel) | `Bridgekit-<version>-arm64.dmg` / `-x64.dmg` |
-| Linux | `Bridgekit-<version>.AppImage` or `.deb` |
+| Windows 10/11 | `Megalomanic-Setup-<version>.exe` (installer, auto-updates) or `Megalomanic-<version>-portable.exe` (no install; slow first start while it unpacks) |
+| macOS (Apple Silicon / Intel) | `Megalomanic-<version>-arm64.dmg` / `-x64.dmg` |
+| Linux | `Megalomanic-<version>.AppImage` or `.deb` |
 
 The desktop app bundles its own Node.js and npm, so it needs nothing pre-installed.
 
@@ -21,7 +21,7 @@ The desktop app bundles its own Node.js and npm, so it needs nothing pre-install
 **Command line (Node.js 22.22.2+):**
 
 ```
-npx github:imredavid64-glitch/bridgekit
+npx github:imredavid64-glitch/megalomanic
 ```
 
 ## The guided setup
@@ -29,13 +29,13 @@ npx github:imredavid64-glitch/bridgekit
 Six steps:
 
 1. **Welcome** – checks your computer (memory, disk, what's already installed).
-2. **Install** – installs Claude Code and OmniRoute into Bridgekit's own folder.
+2. **Install** – installs Claude Code and OmniRoute into Megalomanic's own folder.
 3. **Local model** – recommends a Qwen model for your hardware (including the large `qwen4:35b-a3b`), installs Ollama if needed, downloads the model and tests it. Optional.
 4. **Providers** – paste keys for any of 18 providers (OpenAI, Anthropic, Gemini, Groq, xAI, Mistral, OpenRouter, DeepSeek, …). Each has a "Get a key" link.
 5. **Test connections** – checks every key and local model with a live status badge.
 6. **Finish** – sends a real test message through the gateway, then offers **Open Claude Code** and a **Desktop shortcut**.
 
-Afterwards, `bridgekit launch` (or the shortcut / tray menu) starts Claude Code through the gateway. Claude Code sees a single model called `bridgekit` which tries your cloud providers in order and falls back to the local model.
+Afterwards, `megalomanic launch` (or the shortcut / tray menu) starts Claude Code through the gateway. Claude Code sees a single model called `megalomanic` which tries your cloud providers in order and falls back to the local model.
 
 ## Requirements
 
@@ -45,7 +45,7 @@ Afterwards, `bridgekit launch` (or the shortcut / tray menu) starts Claude Code 
 
 ## Local models
 
-Bridgekit recommends one based on your RAM and free disk. Sizes are approximate downloads.
+Megalomanic recommends one based on your RAM and free disk. Sizes are approximate downloads.
 
 | Model | Download | Suggested RAM |
 |---|---|---|
@@ -55,33 +55,33 @@ Bridgekit recommends one based on your RAM and free disk. Sizes are approximate 
 | qwen3:14b | 9.3 GB | 24 GB+ |
 | qwen4:35b-a3b | ~37 GB | 48 GB+ |
 
-Small local models are far less capable than Claude or other frontier cloud models, especially for agentic coding. Adding at least one cloud key is recommended; the local model is the free/private fallback. Bridgekit creates a derived model (`bridgekit-<tag>`) with a larger context window, because Claude Code needs more than Ollama's 4,096-token default.
+Small local models are far less capable than Claude or other frontier cloud models, especially for agentic coding. Adding at least one cloud key is recommended; the local model is the free/private fallback. Megalomanic creates a derived model (`megalomanic-<tag>`) with a larger context window, because Claude Code needs more than Ollama's 4,096-token default.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `bridgekit` | Open the guided setup (re-run any time to add or change keys) |
-| `bridgekit launch [args]` | Start Claude Code through your gateway |
-| `bridgekit stop` | Stop the background gateway |
-| `bridgekit doctor` | Print a health report |
-| `bridgekit --no-open` | Don't open a browser; print the link instead |
+| `megalomanic` | Open the guided setup (re-run any time to add or change keys) |
+| `megalomanic launch [args]` | Start Claude Code through your gateway |
+| `megalomanic stop` | Stop the background gateway |
+| `megalomanic doctor` | Print a health report |
+| `megalomanic --no-open` | Don't open a browser; print the link instead |
 
-`BRIDGEKIT_HOME` changes where files are kept (default `~/.bridgekit`).
+`MEGALOMANIC_HOME` changes where files are kept (default `~/.megalomanic`).
 
 ## Safe by design
 
-- **Your existing setup is untouched.** Claude Code is pointed at the gateway with environment variables for that one launch only. Your global Claude Code settings and any OmniRoute you already run (default port 20128) are not modified; Bridgekit uses its own data folder and its own port (default 20228).
+- **Your existing setup is untouched.** Claude Code is pointed at the gateway with environment variables for that one launch only. Your global Claude Code settings and any OmniRoute you already run (default port 20128) are not modified; Megalomanic uses its own data folder and its own port (default 20228).
 - Everything listens on `127.0.0.1`. The setup page is protected by a random per-run token and Host/Origin checks, and the gateway always requires an access key.
-- No telemetry, no Bridgekit servers. See [PRIVACY.md](PRIVACY.md) – note that **OmniRoute stores your pasted keys** in `~/.bridgekit/omniroute-data`.
+- No telemetry, no Megalomanic servers. See [PRIVACY.md](PRIVACY.md) – note that **OmniRoute stores your pasted keys** in `~/.megalomanic/omniroute-data`.
 
 ## Troubleshooting
 
 - **"Node.js too old"** – install the current LTS from nodejs.org.
 - **Ollama didn't install automatically** – the wizard shows a download link; install it, then press *Re-check*.
 - **Install step is slow** – OmniRoute is a large package; the first install can take several minutes.
-- **Port in use** – Bridgekit picks a free port automatically.
-- Logs: `~/.bridgekit/logs/`. Reset everything by deleting `~/.bridgekit`.
+- **Port in use** – Megalomanic picks a free port automatically.
+- Logs: `~/.megalomanic/logs/`. Reset everything by deleting `~/.megalomanic`.
 
 ## Development
 
