@@ -70,7 +70,15 @@ jobs:
       - run: npm ci
       # Signing + notarization run only when the Apple secrets exist; otherwise the dmg is unsigned
       # (users must right-click > Open the first time).
-      - run: npm run build:electron:mac
+      - name: Build dmg
+        shell: bash
+        run: |
+          # Empty secrets arrive as empty strings; electron-builder would read CSC_LINK="" as a path.
+          for v in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
+            [ -z "${!v}" ] && unset "$v"
+          done
+          if [ -z "$CSC_LINK" ]; then export CSC_IDENTITY_AUTO_DISCOVERY=false; fi
+          npm run build:electron:mac
         env:
           CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
