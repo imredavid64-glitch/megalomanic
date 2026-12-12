@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2
 
 - Website and README now lead with unlimited usage (local model with no cap or per-token cost, automatic fallback across providers).
 - New npm-free install: `install.ps1` (Windows) and `install.sh` (macOS/Linux) served from the website fetch the latest GitHub release.

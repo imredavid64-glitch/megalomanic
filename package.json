@@ -1,6 +1,6 @@
 {
   "name": "megalomanic",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "One-click guided setup for Claude Code with a local Qwen model (Ollama) and an OmniRoute multi-provider gateway.",
   "type": "module",
   "license": "MIT",
