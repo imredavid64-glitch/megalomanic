@@ -21,7 +21,7 @@ The desktop app bundles its own Node.js and npm, so it needs nothing pre-install
 **Command line (Node.js 22.22.2+):**
 
 ```
-npx bridgekit
+npx github:imredavid64-glitch/bridgekit
 ```
 
 ## The guided setup

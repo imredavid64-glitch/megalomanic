@@ -13,6 +13,6 @@ labels: bug
 **Environment**
 - Bridgekit version:
 - OS and version:
-- Desktop app, portable or `npx bridgekit`:
+- Desktop app, portable or `npx github:imredavid64-glitch/bridgekit`:
 
 **Output of `bridgekit doctor`** (remove anything private; never paste API keys)
